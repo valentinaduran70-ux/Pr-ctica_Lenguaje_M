@@ -1,0 +1,21 @@
+let  
+    // Paso manual: Filtramos productos cuyo costo es mayor a 500 para identificar inventario crítico
+    #"FiltroCostosAltos" = Table.SelectRows(#"Tipo cambiado", each [Cost Price] > 500)
+in
+    #"FiltroCostosAltos"
+
+1. ¿Por qué es útil para un analista de datos entender la estructura let … in?
+Para un analista, este conocimiento es vital por tres razones:
+Permite seguir el flujo de los datos paso a paso y detectar exactamente en qué momento se produjo un error o se perdió información, algo que a veces la interfaz visual oculta.
+Facilita la creación de transformaciones complejas que no están disponibles a través de los botones estándar de la interfaz gráfica
+Permite corregir o renombrar pasos intermedios de forma manual sin tener que borrar y rehacer toda la consulta desde cero
+
+2. ¿Qué significa que el lenguaje M sea Case Sensitive y cuál es la consecuencia práctica de ignorarlo?
+Que el lenguaje M sea Case Sensitive significa que es estrictamente sensible a las mayúsculas y minúsculas. 
+La consecuencia práctica de ignorar esta regla es el fallo inmediato del código. Si un analista escribe una función nativa en minúsculas, el sistema arrojará un error de sintaxis porque no reconocerá el comando, ya que las funciones de biblioteca de M siempre comienzan con mayúscula.
+
+3. ¿Por qué elegiste ese dataset y qué criterios usaste para seleccionarlo?
+La elección del dataset "A comprehensive dataset" se basó en los criterios de selección exigidos por la consigna del módulo para garantizar un aprendizaje real de ETL (Extracción, Transformación y Carga):
+Variedad de tipos de datos: El dataset cumple con el requisito de tener al menos 5 columnas e incluye datos numéricos, de texto y de moneda (formatos con el símbolo "$").
+Necesidad de limpieza: Se seleccionó este archivo porque presenta datos "sucios" o en formatos técnicos (como los precios con símbolos de moneda almacenados como texto), lo que permite aplicar transformaciones de cambio de tipo y filtrado lógico para que el análisis tenga sentido.
+Potencial analítico: Los criterios incluyeron la posibilidad de realizar un filtro por condición lógica (como filtramos los costos mayores a 500), lo cual es una tarea típica en el flujo de trabajo de un analista para identificar inventarios críticos o ventas atípicas.
